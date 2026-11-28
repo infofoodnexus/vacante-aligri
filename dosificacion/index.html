@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fcfbf8">
+  <meta name="description" content="Calculadora operativa ALIGRI de dosificación de ácido cítrico, Oxiless y Ethrel con referencias de control de calidad.">
+  <title>ALIGRI · Dosificación y control</title>
+  <style>
+    :root{--orange:#ed9025;--orange-light:#fff0dc;--green:#386941;--ink:#202927;--muted:#68716d;--bg:#f6f7f4;--line:#e4e7e0;--white:#fff;--warn:#a65c10;--red:#9d3b39;--softred:#fff0ed}
+    *{box-sizing:border-box}html{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+    body{margin:0}button,input,select{font:inherit}a{color:#22633b}button{cursor:pointer}
+    .top{background:#fff;border-bottom:1px solid var(--line)}.topinner{max-width:1060px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:18px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}.symbol{font-size:25px;color:var(--green);line-height:1}.word{font-weight:900;font-size:32px;letter-spacing:.4px;color:var(--orange);line-height:1}.subbrand{font-size:10px;letter-spacing:1.8px;font-weight:800;color:var(--muted);margin-top:5px}
+    .edition{color:var(--muted);font-size:12px;text-align:right}.container{max-width:1060px;margin:0 auto;padding:24px 20px 48px}
+    .eyebrow{color:var(--green);font-weight:800;letter-spacing:1.8px;font-size:11px;text-transform:uppercase;margin-bottom:9px}
+    h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-1.3px;margin:0 0 12px;font-weight:820}
+    .intro{font-size:15px;line-height:1.65;color:var(--muted);max-width:720px;margin:0 0 24px}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,.88fr);gap:18px;align-items:start}
+    .panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 6px 22px rgba(23,40,25,.035)}
+    .ptitle{margin:0 0 20px;font-size:18px;font-weight:800;letter-spacing:-.25px}.step{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:9px;background:var(--orange-light);color:#a85b12;margin-right:8px;font-size:14px}
+    label{display:block;color:#35413b;font-size:13px;font-weight:750;margin:18px 0 8px}
+    select,input{width:100%;border:1.5px solid #d9ded7;background:#fff;color:var(--ink);border-radius:13px;padding:15px 15px;min-height:54px;outline:none}
+    select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(56,105,65,.12)}
+    .help{font-size:12px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+    .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{background:#f6f7f3;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;color:#4a5c4e}
+    .chip:hover{border-color:var(--green)}.details{background:#f7f8f5;border-radius:14px;padding:16px;margin-top:23px;border:1px solid #ebeee8}.detailrow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:13px}.detailrow span{color:var(--muted)}.detailrow strong{text-align:right}
+    .output{border:1px solid #d8e5d6;background:#f6fbf4;border-radius:17px;padding:21px 22px;margin-top:6px}
+    .outputlabel{text-transform:uppercase;letter-spacing:1.4px;font-weight:800;color:var(--green);font-size:11px}
+    .dose{font-size:clamp(38px,5.5vw,60px);letter-spacing:-2px;font-weight:850;line-height:1.16;margin:8px 0 4px;color:#244b2d;font-variant-numeric:tabular-nums}
+    .dose small{font-size:.38em;letter-spacing:0;margin-left:5px;font-weight:750}
+    .dose-sub{color:#506552;font-size:13px;line-height:1.5}.metricline{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+    .metric{padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;min-width:0}
+    .metric .key{font-size:11px;letter-spacing:.45px;color:var(--muted);font-weight:700;margin-bottom:7px}
+    .metric .value{font-size:19px;font-weight:800;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+    .metric .unit{display:block;font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+    .status{border-radius:12px;padding:13px 14px;font-size:13px;line-height:1.55;margin-top:14px;border:1px solid #eddfc7;background:#fff9ed;color:#855712}
+    .status.red{border-color:#f0ceca;background:var(--softred);color:var(--red)}
+    .status.green{border-color:#cbdecc;background:#f0f8ef;color:#2d6237}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:12px;padding:13px 17px;font-weight:750;font-size:13px;min-height:45px;background:var(--green);color:#fff}.btn.secondary{background:#f2f5f0;color:#355b39;border:1px solid #dbe5d9}
+    .blockheading{font-size:15px;font-weight:800;margin:22px 0 9px}.bodycopy{color:#52605b;font-size:13px;line-height:1.7;margin:0 0 12px}
+    .lab{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:16px 0 0}
+    .lab label{margin:0 0 8px}.lab input{margin-bottom:3px}.lab .status{margin-top:11px}
+    .note{border:1px solid var(--line);border-radius:18px;background:white;padding:22px;margin-top:20px}
+    .note h2{font-size:17px;letter-spacing:-.3px;margin:0 0 10px}.note p,.note li{font-size:13px;color:#58635c;line-height:1.7}
+    .note ul{padding-left:20px;margin:8px 0 0}.note li{margin:5px 0}
+    .ref{font-size:12px;line-height:1.8;overflow-wrap:anywhere}.ref a{text-decoration:underline;text-underline-offset:2px}
+    .foot{font-size:11px;color:#7b837d;text-align:center;margin:24px 0 0;line-height:1.7}
+    .hide{display:none!important}.disclaimer{border-left:3px solid var(--orange);padding:10px 12px;background:#fff9f0;color:#755320;border-radius:0 9px 9px 0;font-size:12px;line-height:1.6;margin-top:15px}
+    @media(max-width:740px){.topinner{padding:14px 17px}.word{font-size:27px}.symbol{font-size:21px}.edition{font-size:11px}.container{padding:22px 14px 32px}.layout{grid-template-columns:1fr;gap:14px}.panel{padding:20px;border-radius:17px}.metricline{gap:8px}.metric{padding:12px}.metric .value{font-size:17px}.note{padding:19px}}
+    @media print{html,body{background:white}.container{padding:10px}.topinner{padding:10px 0}.intro,.chips,.actions,.note,.foot,.hide-print,.lab{display:none!important}.layout{display:block}.panel{box-shadow:none;border:1px solid #bbb;break-inside:avoid;margin-top:12px;padding:16px}.output{padding:15px}.dose{font-size:45px}.edition{display:block}.status{print-color-adjust:exact}.container h1{font-size:26px}.details{margin-top:12px}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="topinner">
+  <div class="brand"><span class="symbol" aria-hidden="true">✳</span><div><div class="word">ALIGRI</div><div class="subbrand">CONTROL DE CALIDAD</div></div></div>
+  <div class="edition">TB-CM-001 · Versión 3<br>Base interna: marzo de 2024</div>
+</div></header>
+<main class="container">
+  <div class="eyebrow">Herramienta operativa · ALIGRI S.A.S.</div>
+  <h1>Dosificación de aditivos<br>y reguladores</h1>
+  <p class="intro">Selecciona el producto e ingresa los kilogramos de producto final. La calculadora aplica la proporción indicada en tu tabla interna e identifica los controles técnicos pendientes.</p>
+  <div class="layout">
+    <section class="panel" aria-labelledby="formtitle">
+      <h2 class="ptitle" id="formtitle"><span class="step">1</span> Datos de producción</h2>
+      <label for="product">Producto / proceso</label>
+      <select id="product">
+        <option value="verde">Plátano verde pelado</option>
+        <option value="yuca">Yuca pelada</option>
+        <option value="maduro">Plátano para maduración</option>
+      </select>
+      <label for="quantity">Cantidad de producto final (kg)</label>
+      <input id="quantity" inputmode="decimal" autocomplete="off" value="900" placeholder="Ej. 900" aria-describedby="quantityHelp">
+      <p class="help" id="quantityHelp">Puedes escribir decimales con punto o coma. No incluyas el peso del agua de inmersión.</p>
+      <div class="chips hide-print" aria-label="Cantidades rápidas">
+        <button class="chip" type="button" data-kg="100">100 kg</button>
+        <button class="chip" type="button" data-kg="500">500 kg</button>
+        <button class="chip" type="button" data-kg="900">900 kg</button>
+        <button class="chip" type="button" data-kg="5000">5.000 kg</button>
+      </div>
+      <label for="batch">Lote de producción (opcional)</label>
+      <input id="batch" autocomplete="off" maxlength="45" placeholder="Ej. V-271126">
+      <div class="details" aria-live="polite">
+        <div class="detailrow"><span>Sustancia</span><strong id="ingredient">Ácido cítrico</strong></div>
+        <div class="detailrow"><span>Uso declarado en tabla</span><strong id="purpose">Antioxidante</strong></div>
+        <div class="detailrow"><span>Base de referencia</span><strong id="basis">100 g por 900 kg</strong></div>
+      </div>
+      <p class="disclaimer">Esta herramienta calcula una dosificación documental. No define volúmenes de agua, tiempos de inmersión ni reemplaza instrucciones de fabricación validadas.</p>
+    </section>
+    <section class="panel" aria-labelledby="resulttitle">
+      <h2 class="ptitle" id="resulttitle"><span class="step">2</span> Resultado calculado</h2>
+      <div class="output" aria-live="polite">
+        <div class="outputlabel">Cantidad de sustancia según tabla</div>
+        <div class="dose" id="dose">100 <small>g</small></div>
+        <div class="dose-sub" id="doseNote">Ácido cítrico para 900 kg de plátano verde pelado.</div>
+      </div>
+      <div class="metricline">
+        <div class="metric"><div class="key">Dosis por kg</div><div class="value" id="perkg">0,1111 g</div><div class="unit" id="perkgUnit">por kg de producto</div></div>
+        <div class="metric"><div class="key" id="ppmTitle">Aporte nominal*</div><div class="value" id="ppm">111,11 mg/kg</div><div class="unit" id="ppmText">Cantidad añadida, no residuo analítico</div></div>
+      </div>
+      <div id="assessment" class="status" role="status">Ácido cítrico: uso bajo BPM. No existe en esta referencia un máximo numérico general que permita declarar cumplimiento por comparación automática.</div>
+      <div id="lab" class="lab hide">
+        <label for="residual">SO₂ residual analizado en producto final (mg/kg), opcional</label>
+        <input id="residual" inputmode="decimal" autocomplete="off" placeholder="Ingresa el resultado de laboratorio">
+        <p class="help">Debe ser resultado analítico de SO₂ residual del lote; no la concentración calculada de Oxiless.</p>
+        <div id="labAssessment" class="status">Sin dato de laboratorio: no se puede determinar el SO₂ residual ni su comparación con Codex.</div>
+      </div>
+      <div class="actions hide-print">
+        <button type="button" class="btn" id="printBtn">Imprimir ficha</button>
+        <button type="button" class="btn secondary" id="copyBtn">Copiar resultado</button>
+      </div>
+    </section>
+  </div>
+  <section class="note">
+    <h2>Control técnico y límites de interpretación</h2>
+    <div id="technicalText" class="bodycopy"></div>
+    <h2>Fuentes para revisión por Calidad</h2>
+    <div class="ref">
+      <a href="https://normograma.invima.gov.co/compilacion/docs/resolucion_minsalud_4124_1991.htm" target="_blank" rel="noopener">Resolución 4124 de 1991 · antioxidantes</a><br>
+      <a href="https://normograma.invima.gov.co/compilacion/docs/resolucion_minsalud_r4125_91.htm" target="_blank" rel="noopener">Resolución 4125 de 1991 · conservantes</a><br>
+      <a href="https://codex.fao.org/es/codex-texts/codex-online-databases/gsfa/food-additives-categories/food-category-details?categoryId=0073ded6-249a-f111-b8dc-70a8a5613865" target="_blank" rel="noopener">Codex GSFA 04.2.1.3 · hortalizas frescas peladas</a><br>
+      <a href="https://normograma.invima.gov.co/compilacion/docs/resolucion_minproteccion_5109_2005.htm" target="_blank" rel="noopener">Resolución 5109 de 2005 · declaración de sulfitos</a><br>
+      <a href="https://www.agro.bayer.co/es-co/productos/product-details.html/growth%20regulators/ethrel_sl48.html" target="_blank" rel="noopener">Bayer Colombia · Ethrel SL48 (480 g/L)</a>
+    </div>
+  </section>
+  <p class="foot">ALIGRI S.A.S. · Cálculos orientativos para control interno · No constituye certificado de conformidad, validación de formulación ni liberación de lote.<br>La dosificación se basa exclusivamente en TB-CM-001, versión 3, marzo de 2024.</p>
+</main>
+<script>
+(function(){
+'use strict';
+var data={
+  verde:{name:'Plátano verde pelado',ingredient:'Ácido cítrico',purpose:'Antioxidante',basis:'100 g por 900 kg',den:900,num:100,unit:'g',status:'Ácido cítrico: la Resolución 4124/1991 indica BPM. La dosis debe ser tecnológicamente necesaria y sustentarse en el proceso. No se confirma cumplimiento por un valor nominal de mg/kg.',css:'',detail:'<p>El valor calculado en mg/kg equivale a la <strong>cantidad nominal de ácido cítrico añadida</strong> si la materia prima utilizada es pura. No demuestra su concentración residual. La Resolución 4124 de 1991 incluye el ácido cítrico entre los antioxidantes autorizados bajo el criterio de BPM, sujeto a las reglas aplicables a cada categoría.</p>'},
+  yuca:{name:'Yuca pelada',ingredient:'Oxiless',purpose:'Antioxidante (mezcla comercial)',basis:'100 g por 500 kg',den:500,num:100,unit:'g',status:'Revisión requerida: 200 mg/kg son de la mezcla comercial Oxiless, NO equivalen a 200 mg/kg de sulfitos ni de SO₂ residual. Confirmar la ficha específica y medir SO₂ residual en el producto final.',css:'',detail:'<p>La tabla de ALIGRI aporta la dosis de <strong>Oxiless como mezcla comercial</strong>, pero no identifica el porcentaje de sulfitos. Por eso no se puede calcular cuánto SO₂ queda en la yuca. La Resolución 4125 de 1991 tiene un límite general de 1.500 mg/kg para dióxido de azufre y sus sales, pero el Codex GSFA 04.2.1.3 presenta una referencia más específica de <strong>50 mg/kg como SO₂ residual</strong> para ciertas hortalizas frescas peladas, con condiciones de uso. La aplicación exacta de esta categoría a la yuca y su exigibilidad en Colombia deben validarse. La Resolución 5109 de 2005 exige declarar sulfito desde 10 mg/kg según corresponda al rotulado.</p><p>No confundir la mezcla añadida con el resultado de laboratorio. Registrar ficha técnica de Oxiless, método de inmersión y resultado de SO₂ residual por lote.</p>'},
+  maduro:{name:'Plátano para maduración',ingredient:'Ethrel',purpose:'Regulador de maduración',basis:'30 mL por 5.000 kg',den:5000,num:30,unit:'mL',status:'USO NO VALIDADO PARA PLÁTANO: se reproduce solo la proporción de la tabla interna. La ficha consultada de Ethrel 48 SL no incluye plátano entre los cultivos indicados. No ejecutar el tratamiento sin confirmación de etiqueta/registro ICA y evaluación de residuos aplicable.',css:'red',detail:'<p><strong>Advertencia:</strong> Ethrel es un regulador de uso agrícola, no un aditivo alimentario convencional. El fabricante describe una presentación Ethrel 48 SL con etefón a 480 g/L. Esa concentración solo sirve como referencia si el envase específico corresponde exactamente a esa formulación.</p><p>La ficha colombiana localizada menciona caña de azúcar, piña y uva, pero no confirma autorización para maduración poscosecha de plátano. Es necesario revisar etiqueta vigente, registro ICA, autorización específica de uso y límites de residuos aplicables antes de permitir su aplicación. Los mililitros calculados <strong>no constituyen dosis autorizada</strong>.</p>'}
+};
+var el=function(id){return document.getElementById(id)};
+var fmt=function(n,max){return Number(n).toLocaleString('es-CO',{maximumFractionDigits:max===undefined?2:max,minimumFractionDigits:0})};
+function parsePositive(s){var v=String(s).trim().replace(/\s/g,'').replace(',','.'); if(!/^\d+(?:\.\d+)?$/.test(v)) return NaN; var n=Number(v);return Number.isFinite(n)&&n>0&&n<=10000000?n:NaN}
+function setText(id,t){el(id).textContent=t}
+function renderLab(){
+var x=parsePositive(el('residual').value), box=el('labAssessment');
+if(el('residual').value.trim()===''){box.className='status';box.textContent='Sin resultado analítico: no es posible valorar el SO₂ residual ni su relación con la referencia Codex.';return}
+if(!Number.isFinite(x)){box.className='status red';box.textContent='Ingresa un resultado analítico numérico mayor que cero. Si el laboratorio reporta 0 mg/kg, registra 0 de forma expresa.';if(el('residual').value.trim()==='0'||el('residual').value.trim()==='0,0'){x=0}else return}
+if(x===0||Number.isFinite(x)){
+var benchmark=x<=50,declare=x>=10;
+box.className='status '+(benchmark?'green':'red');
+box.textContent=(benchmark?'Resultado de '+fmt(x,3)+' mg/kg: no supera la referencia Codex de 50 mg/kg de SO₂ residual para la categoría 04.2.1.3.':'Resultado de '+fmt(x,3)+' mg/kg: supera la referencia Codex de 50 mg/kg de SO₂ residual para la categoría 04.2.1.3.')+' '+(declare?'Desde 10 mg/kg corresponde revisar la declaración de sulfitos en el rótulo.':'Está por debajo de 10 mg/kg, umbral de referencia para declaración de sulfitos.')+' Esta comparación no certifica conformidad en Colombia ni confirma que la categoría y uso estén autorizados.';
+}
+}
+function render(){
+var key=el('product').value,p=data[key],quantity=parsePositive(el('quantity').value);
+setText('ingredient',p.ingredient);setText('purpose',p.purpose);setText('basis',p.basis);
+el('lab').classList.toggle('hide',key!=='yuca');
+el('technicalText').innerHTML=p.detail;
+var valid=Number.isFinite(quantity),dose=valid?quantity*p.num/p.den:0,perkg=p.num/p.den;
+el('dose').innerHTML=valid?fmt(dose,3)+' <small>'+p.unit+'</small>':'— <small>'+p.unit+'</small>';
+setText('doseNote',valid?p.ingredient+' para '+fmt(quantity,3)+' kg de '+p.name+'.':'Ingresa una cantidad válida mayor que cero.');
+setText('perkg',fmt(perkg,6)+' '+p.unit);
+setText('perkgUnit','por kg de producto final');
+if(key==='maduro'){
+setText('ppmTitle','Etefón nominal*');setText('ppm',fmt(perkg*480,5)+' mg/kg');
+setText('ppmText','Solo si es Ethrel 48 SL de 480 g/L; no es residuo');
+}else{
+setText('ppmTitle','Aporte nominal*');setText('ppm',fmt(perkg*1000,3)+' mg/kg');
+setText('ppmText','Masa añadida por kg; NO es residuo analítico');
+}
+var box=el('assessment');box.textContent=valid?p.status:'Cantidad inválida. Digita los kg de producto final con un número positivo.';box.className='status'+(!valid||p.css==='red'?' red':'');
+renderLab();
+}
+el('product').addEventListener('change',function(){var p=data[el('product').value];el('quantity').value=String(p.den);el('residual').value='';render()});
+el('quantity').addEventListener('input',render);el('residual').addEventListener('input',renderLab);
+document.querySelectorAll('[data-kg]').forEach(function(b){b.addEventListener('click',function(){el('quantity').value=b.getAttribute('data-kg');render();el('quantity').focus()})});
+el('printBtn').addEventListener('click',function(){window.print()});
+el('copyBtn').addEventListener('click',async function(){
+var p=data[el('product').value],kg=parsePositive(el('quantity').value);if(!Number.isFinite(kg)){alert('Ingresa primero una cantidad válida.');return}
+var t='ALIGRI — Control de dosificación TB-CM-001 v3\nProducto: '+p.name+'\nCantidad: '+fmt(kg,3)+' kg\nSustancia: '+p.ingredient+'\nDosificación documental: '+fmt(kg*p.num/p.den,3)+' '+p.unit+'\nBase: '+p.basis+'\nLote: '+(el('batch').value||'No consignado')+'\nAdvertencia: estimación documental; no es certificación de cumplimiento ni de residuo.';
+if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(t);el('copyBtn').textContent='Copiado';setTimeout(function(){el('copyBtn').textContent='Copiar resultado'},1800);return}catch(e){}}
+var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');el('copyBtn').textContent='Copiado';setTimeout(function(){el('copyBtn').textContent='Copiar resultado'},1800)}catch(e){alert(t)}ta.remove();
+});
+render();
+})();
+</script>
+</body></html>
